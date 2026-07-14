@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Mentor - Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- RESET & ROOT STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        ul {
+            list-style: none;
+        }
+        a {
+            text-decoration: none;
+        }
+
+        /* --- GLOBAL HEADINGS --- */
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* --- NAVIGATION BANNER --- */
+        .banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .nav-selectors {
+            display: flex;
+            gap: 15px;
+        }
+        .explore-select, .companies-select {
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            outline: none;
+            background: transparent;
+        }
+        .unlock-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .lock-text {
+            font-weight: 800;
+        }
+        .pro-badge {
+            display: inline-block;
+            background-color: rgb(30,64,175);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .log-in {
+            font-size: 14px;
+            font-weight: 700;
+            background-color: #000000;
+            padding: 10px 18px;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .log-in:hover {
+            background-color: #ff004c;
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .learn {
+            max-width: 1200px;
+            margin: 40px auto 10px;
+            padding: 0 20px;
+        }
+        .learn h3 {
+            color: #666;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        .hero-container {
+            display: flex;
+            flex-direction: column-reverse;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 40px;
+            align-items: center;
+        }
+        .paro-left {
+            flex: 1;
+        }
+        .paro-left h1 {
+            font-size: 2.2rem;
+            text-align: left;
+            line-height: 1.2;
+            color: #007bff;
+            margin-top: 0;
+        }
+        .paro-left p {
+            color: #555;
+            font-size: 1.1rem;
+            margin: 20px 0;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn-start, .btn-browse {
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .btn-start {
+            background-color: #ff004c;
+            color: white;
+            border: none;
+        }
+        .btn-start:hover {
+            background-color: #007bff;
+            transform: translateY(-2px);
+        }
+        .btn-browse {
+            background-color: white;
+            color: #333;
+            border: 1px solid #333;
+        }
+        .btn-browse:hover {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+            transform: translateY(-2px);
+        }
+        .paro-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .paro-right img {
+            width: 100%;
+            max-width: 550px;
+        }
+
+        /* --- TESTIMONIAL CARDS --- */
+        .test-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            max-width: 450px;
+            flex: 1 1 350px;
+            border: 1px dashed rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card p {
+            font-size: 1rem;
+            color: #444;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .author-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-meta h4 {
+            font-size: 1rem;
+            color: #0073e6;
+        }
+        .author-meta span {
+            font-size: 0.85rem;
+            color: gray;
+        }
+
+        /* --- FEATURED LOGOS --- */
+        .featured {
+            text-align: center;
+            margin: 50px 0 20px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #777;
+        }
+        .logos-grid {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 0 20px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logos-grid div {
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background-color: rgb(229,231,235);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .logos-grid .css { color: #d13a7a; }
+        .logos-grid .stack { color: #f48024; }
+        .logos-grid .product { color: #e03b3e; }
+        .logos-grid div:hover {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* --- FEATURES SECTIONS (ALTERNATING LAYOUT) --- */
+        .feature-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 20px;
+            gap: 40px;
+        }
+        .feature-text {
+            flex: 1;
+        }
+        .feature-text h3, .feature-text h1 {
+            font-size: 1.8rem;
+            text-align: left;
+            margin-bottom: 15px;
+            color: #111;
+        }
+        .feature-text p {
+            font-size: 1.05rem;
+            color: #555;
+        }
+        .feature-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .feature-img img {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 8px;
+        }
+
+        /* --- PRO CALLOUT --- */
+        .pro-headline {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .pro-headline h1 { font-size: 2.2rem; }
+        .pro-highlight {
+            color: white;
+            background-color: #0073e6;
+            padding: 2px 10px;
+            border-radius: 6px;
+        }
+
+        /* --- THREE COLUMN GRID --- */
+        .cards-three-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .col-card {
+            border: 2px dotted #ccc;
+            border-radius: 8px;
+            padding: 25px;
+            background: #fff;
+        }
+        .col-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #111;
+        }
+        .col-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* --- TOGGLE BUTTONS --- */
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 50px 0 30px;
+            padding: 0 20px;
+        }
+        .toggle-btn-1, .toggle-btn-2 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .toggle-btn-1 { background-color: #ff004c; color: white; }
+        .toggle-btn-2 { background-color: #f3f4f6; color: #333; }
+        .toggle-btn-1:hover, .toggle-btn-2:hover {
+            background-color: #e5e7eb;
+            color: #111;
+        }
+
+        /* --- PRICING CONTAINER --- */
+        .pricing-section {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex-wrap: wrap;
+        }
+        .pricing-plan {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .pricing-plan.best-value {
+            border: 2px solid #007bff;
+        }
+        .best-tag {
+            background: #007bff;
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 14px;
+            border-radius: 20px;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            letter-spacing: 1px;
+        }
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 15px 0 5px;
+        }
+        .subtext {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 40px;
+        }
+        .btn-learn-more {
+            display: block;
+            background: #ff004c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            transition: background 0.3s ease;
+        }
+        .btn-learn-more:hover { background: #d6003f; }
+        
+        .pricing-plan ul { text-align: left; }
+        .pricing-plan ul li {
+            margin: 12px 0;
+            font-size: 0.9rem;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pricing-plan ul li::before {
+            content: "✔";
+            color: #007bff;
+            font-weight: bold;
+        }
+        .highlight { font-weight: bold; }
+
+        /* --- PAYMENT LOGOS --- */
+        .payment-gateways {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 20px auto 60px;
+        }
+        .payment-gateways img {
+            height: 35px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* --- COMPANYS SECTION --- */
+        .company-title {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 2rem;
+        }
+        .corporate-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            gap: 40px;
+        }
+        .corp-text {
+            flex: 1;
+        }
+        .corp-text .tag, .corp-text .tag1 {
+            color: #3b82f6;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .corp-text h1 {
+            font-size: 1.8rem;
+            text-align: left;
+            margin: 10px 0 20px;
+            line-height: 1.3;
+        }
+        .corp-text p {
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .btn-pink {
+            display: inline-block;
+            background-color: #ec4899;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .btn-pink:hover { background-color: #db2777; }
+        
+        .corp-img {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .corp-img img {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        /* --- COMMUNITY SECTION --- */
+        .community-header h2 {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 1.8rem;
+        }
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .user-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .user-card p {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-profile img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .user-meta strong {
+            display: block;
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .user-meta p {
+            color: #777;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        /* --- CTA JOIN CONTAINER --- */
+        .join-wrapper {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .join-box {
+            width: 100%;
+            max-width: 800px;
+            background-color: rgb(243, 244, 246);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .join-box h1 {
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+        .join-box p {
+            margin: 20px 0 30px;
+            color: #555;
+            font-size: 1rem;
+        }
+        .github-btn-container {
+            display: flex;
+            justify-content: center;
+        }
+        .github-btn-container h4 {
+            display: inline-block;
+            color: white;
+            background-color: #ec4899;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: background 0.3s ease;
+        }
+        .github-btn-container h4:hover { background-color: #db2777; }
+
+        /* --- NEWSLETTER SUBSCRIBE --- */
+        .subscribe-section {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        .subscribe-section h3 {
+            color: #0073e6;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        .subscribe-section p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .subscribe-form {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+        .subscribe-form input {
+            padding: 12px 20px;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+        .subscribe-form button {
+            color: white;
+            background-color: #ff004c;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .subscribe-form button:hover { background-color: #d6003f; }
+
+        /* --- FOOTER SITE LINKS --- */
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 40px;
+            padding: 0 20px;
+        }
+        .footer-group h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #111;
+            letter-spacing: 1px;
+        }
+        .footer-group ul li {
+            margin: 10px 0;
+            font-size: 0.95rem;
+            color: #666;
+            cursor: pointer;
+        }
+        .footer-group ul li:hover { color: #007bff; }
+
+        /* ========================================== */
+        /* --- MEDIA QUERIES (DESKTOP WORKFLOWS) --- */
+        /* ========================================== */
+        @media (min-width: 769px) {
+            .hero-container {
+                flex-direction: row;
+            }
+            .feature-container {
+                flex-direction: row;
+            }
+            /* Alternates image layout left and right side on desktop layout */
+            .container2, .container4 {
+                flex-direction: row-reverse;
+            }
+            .corporate-section {
+                flex-direction: row;
+            }
+            .system2 {
+                flex-direction: row-reverse;
+            }
+            .subscribe-form {
+                flex-direction: row;
+            }
+            .subscribe-form input {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BANNER -->
+    <div class="banner">
+        <div class="image">
+            <img src="logo.svg" alt="Logo">
+        </div>
+       
+        <div class="nav-selectors">
+            <select class="explore-select">
+                <option>Explore</option>
+                <option>Learning Paths</option>
+                <option>Challenges</option>
+                <option>Solutions</option>
+                <option>Articles</option>
+            </select>
+            <select class="companies-select">
+                <option>For Companies</option>
+                <option>Hire Developer</option>
+                <option>Train Developer</option>
+            </select>
+        </div>
+
+        <div class="unlock-container">
+            <div class="lock-text">Unlock</div>
+            <div class="pro-badge">Pro</div>
+        </div>
+
+        <div class="log-in">
+            LOG IN WITH GITHUB 
+            <i class="fa-solid fa-cat"></i>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="learn">
+        <h3>FOR LEARNERS</h3>
+    </div>
+
+    <div class="hero-container">
+        <div class="paro-left">
+            <h1>Front-end and full stack coding challenges that build real skills and help get you hired</h1>
+            <p>Frontend Mentor provides professional design-to-code challenges that mirror real-world development work. Join <span style="color:blue; font-weight:bold;">1,075,095</span> developers building portfolio projects that impress employers.</p>
+            <div class="button-group">
+                <button class="btn-start">START BUILDING FREE</button>
+                <button class="btn-browse">BROWSE CHALLENGES</button>
+            </div>
+        </div>
+        <div class="paro-right">
+            <img src="hero1.webp" alt="Hero Graphic">
+        </div>
+    </div>
+    
+    <!-- TESTIMONIALS -->
+    <section class="test-section">
+        <div class="card">
+            <p>"I highly recommend Frontend Mentor. Skip the search for project ideas and dive into ready-made challenges that help you level up as a developer."</p>    
+            <div class="author-info">
+                <img src="kevin.jpeg" alt="Kevin Powell">
+                <div class="author-meta">
+                    <h4>Kevin Powell</h4>
+                    <span>Web Developer & YouTuber</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <p>"Frontend Mentor is a win-win. You can sharpen your skills building websites and add finished projects to your portfolio to help land a job!"</p>
+            <div class="author-info">
+                <img src="jesica.jpeg" alt="Jessica Chan">
+                <div class="author-meta">
+                    <h4>Jessica Chan</h4>
+                    <span>Web Developer & YouTuber</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AS FEATURED ON -->
+    <h3 class="featured">AS FEATURED ON......</h3>
+    <div class="logos-grid">
+        <div class="css">CSS-TRICKS</div>
+        <div class="stack">stack<strong>overflow</strong></div>
+        <div class="product">Product Hunt</div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="feature-container container1">
+        <div class="feature-text">
+            <h3>Why developers choose Frontend Mentor</h3> 
+            <h1>Move beyond passive learning</h1>
+            <p>Stop watching and start creating. Build professional-quality projects that develop genuine coding skills through hands-on practice.</p>
+        </div>
+        <div class="feature-img">
+            <img src="first1.webp" alt="Feature 1">
+        </div>
+    </div>
+
+    <div class="feature-container container2">
+        <div class="feature-text">
+            <h1>Create a portfolio that gets you hired</h1>
+            <p>Build impressive projects with professional designs. Recruiters tell us these portfolio pieces consistently "wow" them in interviews by demonstrating real-world capabilities.</p>
+        </div>
+        <div class="feature-img">
+            <img src="third3.webp" alt="Feature 2">
+        </div>
+    </div>
+
+    <div class="feature-container container3">
+        <div class="feature-text">
+            <h1>Master AI-powered development workflows</h1>
+            <p>Practice with AI tools that 76% of developers use daily. Learn to work effectively with Cursor, GitHub Copilot, ChatGPT, and other assistants while maintaining code quality and problem-solving skills.</p>
+        </div>
+        <div class="feature-img">
+            <img src="three3.webp" alt="Feature 3">
+        </div>
+    </div>
+
+    <div class="feature-container container4">
+        <div class="feature-text">
+            <h1>Join a supportive developer community</h1>
+            <p>Connect with peers for code reviews, career advice, and friendship. Beat imposter syndrome alongside developers who understand your journey, guided by mentors who've walked this path.</p>
+        </div>
+        <div class="feature-img">
+            <img src="four.webp" alt="Feature 4">
+        </div>
+    </div>
+
+    <!-- PRO CALLOUT -->
+    <div class="pro-headline">
+        <h1>Ready to accelerate your growth? Go <span class="pro-highlight">PRO</span></h1>
+    </div>
+
+    <div class="cards-three-col">
+        <div class="col-card">
+            <h3>Build portfolio projects that get you hired</h3>
+            <p>Create multi-page websites, interactive dashboards, and full-stack applications that make your portfolio stand out to employers.</p>
+        </div>
+        <div class="col-card">
+            <h3>Get instant feedback on every submission</h3>
+            <p>Our AI-enhanced reports spot up to 3x more improvement opportunities than our standard reports, accelerating your growth without waiting.</p>
+        </div>
+        <div class="col-card">
+            <h3>Master the design-to-code workflow pros use</h3>
+            <p>Work with exact specs from Figma files—colors, spacing, fonts, and components—just like professional developers.</p>
+        </div>
+    </div>
+
+    <!-- TOGGLE BUTTONS -->
+    <div class="toggle-container">
+        <button class="toggle-btn-1">FOR INDIVIDUALS</button>
+        <button class="toggle-btn-2">FOR TEAMS</button>
+    </div>
+
+    <!-- PRICING SECTION -->
+    <div class="pricing-section">
+        <div class="pricing-plan">
+            <div>
+                <div class="price">₹500/mo</div>
+                <div class="subtext">Billed monthly</div>
+                <a href="#" class="btn-learn-more">LEARN MORE</a>
+            </div>
+            <ul>
+                <li>Free challenges</li>
+                <li class="highlight">5 Figma design files/month</li>
+                <li class="highlight">2 premium challenges/month</li>
+                <li>AI-enhanced solution reports</li>
+                <li>Unlimited solution screenshots</li>
+                <li>Private solutions</li>
+                <li>Custom solution domains</li>
+                <li>View challenges solutions early</li>
+            </ul>
+        </div>
+
+        <div class="pricing-plan best-value">
+            <div class="best-tag">BEST VALUE</div>
+            <div>
+                <div class="price">₹333.33/mo</div>
+                <div class="subtext">₹4,000 billed yearly (save 33% vs monthly)</div>
+                <a href="#" class="btn-learn-more">LEARN MORE</a>
+            </div>
+            <ul>
+                <li>Free challenges</li>
+                <li class="highlight">Unlimited Figma design files</li>
+                <li class="highlight">Unlimited premium challenges</li>
+                <li>AI-enhanced solution reports</li>
+                <li>Unlimited solution screenshots</li>
+                <li>Private solutions</li>
+                <li>Custom solution domains</li>
+                <li>View challenges solutions early</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PAYMENT GATEWAYS -->
+    <div class="payment-gateways">
+        <img src="visa.png" alt="Visa">
+        <img src="mas.png" alt="Mastercard">
+        <img src="america.png" alt="American Express">
+        <img src="maestro.png" alt="Maestro">
+        <img src="pay.png" alt="PayPal">
+        <img src="gpay.png" alt="Google Pay">
+    </div>
+
+    <!-- FOR COMPANIES SECTION -->
+    <h1 class="company-title">For Companies</h1>
+
+    <div class="corporate-section system">
+        <div class="corp-text">
+            <div class="tag">Engineering Teams</div>
+            <h1>Train junior developers with real projects</h1>
+            <p>Skip theoretical tutorials. Give your junior developers 100+ real-world challenges that build practical skills faster than traditional training programs.</p>
+            <a href="#" class="btn-pink">EXPLORE TEAMS</a>
+        </div>
+        <div class="corp-img">
+            <img src="company.webp" alt="Company training">
+        </div>
+    </div>
+
+    <div class="corporate-section system2">
+        <div class="corp-text">
+            <div class="tag1">HIRING TEAMS</div>
+            <h1>Discover junior talent through skills, not resumes</h1>
+            <p>See real code and live projects upfront, then connect directly with developers who've demonstrated the skills and passion you need.</p>
+            <a href="#" class="btn-pink">EXPLORE HIRING</a>
+        </div>
+        <div class="corp-img">
+            <img src="company1.webp" alt="Hiring process">
+        </div>
+    </div>
+
+    <!-- COMMUNITY GRID -->
+    <div class="community-header">
+         <h2>A little from our community</h2>
+    </div>
+
+    <div class="community-grid">
+        <div class="user-card">
+            <p>This platform provides everything developers need to improve their skills. The community is great, and the <b>challenges</b> keep me motivated, instill accountability through regular submissions, and allow me to build a professional portfolio by showcasing diverse projects.</p>
+            <div class="user-profile">
+                <img src="france.jpeg" alt="Francesca">
+                <div class="user-meta">
+                    <strong>Francesca</strong>
+                    <p>@frrann</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-card">
+            <p>Frontend Mentor eliminated the hurdle of sourcing designs, letting me focus on development. Their professional projects, especially in the Pro subscription, challenge me to create complex, multi-page websites. With a supportive community and feedback from advanced programmers, my skills have been elevated to new heights.</p>
+            <div class="user-profile">
+                <img src="alfie.jpeg" alt="Alfie">
+                <div class="user-meta">
+                    <strong>Alfie</strong>
+                    <p>@alfiemitchell123</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-card">
+            <p>Frontend Mentor transformed me from a newbie to a professional developer, enabling me to create flawless, responsive, accessible websites. It's a superb platform for feedback with a supportive community backing your growth. Through it, I evolved from a frontend to a full-stack developer.</p>
+            <div class="user-profile">
+                <img src="hikmu.jpeg" alt="Hikmah">
+                <div class="user-meta">
+                    <strong>Hikmah</strong>
+                    <p>@Hikmahx</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOIN SECTION -->
+    <div class="join-wrapper">
+        <div class="join-box">
+            <h1>Join 1,074,874 people building portfolio-worthy projects</h1>
+            <p>Our highly supportive, positive community is here to help you improve your skills. We all try to help each other out wherever possible. We’d love to welcome you to our community!</p>
+            <div class="github-btn-container">
+                <h4>LOG IN WITH GITHUB</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBSCRIBE SECTION -->
+    <div class="subscribe-section">
+        <h3>Stay up to date</h3>
+        <p>with <b>new challenges</b>, featured solutions, selected <b>articles</b>, and our latest news</p>
+        <form class="subscribe-form" onsubmit="return false;">
+            <input type="email" placeholder="email@example.com" required>
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+    </div>
+
+    <!-- SITE FOOTER LINKS -->
+    <div class="list-style footer-links">
+        <div class="footer-group">
+            <h3>FRONTEND MENTOR</h3>
+            <ul>
+                <li>Unlock Pro</li>
+                <li>Contact us</li>
+                <li>FAQs</li>
+                <li>Become a partner</li>
+            </ul>
+        </div>
+        <div class="footer-group">
+            <h3>EXPLORE</h3>
+            <ul>
+                <li>Learning paths</li>
+                <li>Challenges</li>
+                <li>Solutions</li>
+                <li>Articles</li>
+            </ul>
+        </div>
+        <div class="footer-group">
+            <h3>COMMUNITY</h3>
+            <ul>
+                <li>Discord</li>
+                <li>Guidelines</li>
+            </ul>
+        </div>
+        <div class="footer-group">
+            <h3>FOR COMPANIES</h3>
+            <ul>
+                <li>Hire developers</li>
+                <li>Train developers</li>
+            </ul>
+        </div>
+    </div>   
+
+</body>
+</html>
